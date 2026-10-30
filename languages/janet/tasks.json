@@ -1,0 +1,75 @@
+[
+  {
+    "label": "Janet: Run file",
+    "command": "janet",
+    "args": ["$ZED_FILE"],
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["janet-main"],
+    "save": "current"
+  },
+  {
+    "label": "Janet: Start REPL",
+    "command": "janet",
+    "args": ["-r"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always"
+  },
+  {
+    "label": "Janet: Load file into REPL",
+    "command": "janet",
+    "args": ["-e", "(dofile (os/getenv \"JANET_FILE\") :env (curenv))", "-r"],
+    "env": { "JANET_FILE": "$ZED_FILE" },
+    "cwd": "$ZED_DIRNAME",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "save": "current"
+  },
+  {
+    "label": "Janet: Evaluate selection",
+    "command": "janet",
+    "args": ["-e", "(each form (parse-all (os/getenv \"JANET_CODE\")) (pp (eval form)))"],
+    "env": { "JANET_CODE": "$ZED_SELECTED_TEXT" },
+    "cwd": "$ZED_DIRNAME"
+  },
+  {
+    "label": "Janet: Evaluate selection in file context",
+    "command": "janet",
+    "args": [
+      "-e",
+      "(dofile (os/getenv \"JANET_FILE\") :env (curenv)) (each form (parse-all (os/getenv \"JANET_CODE\")) (pp (eval form)))"
+    ],
+    "env": { "JANET_FILE": "$ZED_FILE", "JANET_CODE": "$ZED_SELECTED_TEXT" },
+    "cwd": "$ZED_DIRNAME",
+    "save": "current"
+  },
+  {
+    "label": "jpm test",
+    "command": "jpm",
+    "args": ["test"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["janet-test"],
+    "save": "all"
+  },
+  {
+    "label": "judge (test at cursor)",
+    "command": "judge",
+    "args": ["$ZED_FILE:$ZED_ROW:$ZED_COLUMN"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["janet-test"],
+    "save": "current"
+  },
+  {
+    "label": "jpm build",
+    "command": "jpm",
+    "args": ["build"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "jpm deps",
+    "command": "jpm",
+    "args": ["deps"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

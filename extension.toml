@@ -1,0 +1,21 @@
+id = "janet-zed"
+name = "Janet Zed"
+version = "0.1.0"
+schema_version = 1
+authors = ["Mateusz <mateusz@pushpushgo.com>"]
+description = "Janet language support: syntax highlighting, Janet LSP, REPL tasks and structural navigation."
+repository = "https://github.com/worotyns/janet-zed"
+
+[grammars.janet_simple]
+repository = "https://github.com/sogaiu/tree-sitter-janet-simple"
+rev = "3c1bdcfff374138da03a1db25c75efce623910fe"
+
+[language_servers.janet-lsp]
+name = "Janet LSP"
+languages = ["Janet"]
+
+[language_servers.janet-language-server]
+name = "Janet Language Server"
+languages = ["Janet"]
+# Only started when listed in `languages.Janet.language_servers`.
+opt_in_languages = ["Janet"]

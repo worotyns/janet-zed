@@ -1,0 +1,15 @@
+name = "Janet"
+grammar = "janet_simple"
+path_suffixes = ["janet", "jdn", "cgen"]
+line_comments = ["# "]
+first_line_pattern = '^#!.*\bjanet\b'
+tab_size = 2
+autoclose_before = ")]}"
+word_characters = ["-", "!", "?", "*", "+", "/", "<", ">", "=", "%", "$", "&", "^", "_", ".", ":", "@"]
+brackets = [
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "`", end = "`", close = true, newline = false, not_in = ["string", "comment"] },
+]
