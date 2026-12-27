@@ -4,7 +4,7 @@ version = "0.1.0"
 schema_version = 1
 authors = ["Mateusz <mateusz@pushpushgo.com>"]
 description = "Janet language support: syntax highlighting, Janet LSP, REPL tasks and structural navigation."
-repository = "https://github.com/worotyns/janet-zed"
+repository = "https://gitea.worotyns.ovh/worotyns/janet-zed"
 
 [grammars.janet_simple]
 repository = "https://github.com/sogaiu/tree-sitter-janet-simple"

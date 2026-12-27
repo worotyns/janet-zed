@@ -1,5 +1,7 @@
 # janet-zed
 
+Canonical repository: <https://gitea.worotyns.ovh/worotyns/janet-zed>
+
 [Janet](https://janet-lang.org) language support for the [Zed](https://zed.dev) editor.
 
 ## Features
@@ -18,7 +20,7 @@
 2. Install Rust **via [rustup](https://rustup.rs)** (Zed needs the `wasm32-wasip2` target, which rustup provides).
 3. Clone this repo:
    ```sh
-   git clone https://github.com/worotyns/janet-zed.git
+   git clone https://gitea.worotyns.ovh/worotyns/janet-zed.git
    ```
 4. In Zed, run `zed: install dev extension` from the command palette and select the cloned folder.
 
